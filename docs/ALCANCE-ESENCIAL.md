@@ -1,0 +1,11 @@
+# Amora — opción esencial elegida
+
+El 28/11/2026, el responsable del proyecto informó que la clienta eligió la **opción 1 · Portfolio Esencial, USD 150**, según la propuesta visual compartida. Después compartió el detalle conversado para esa opción, que se toma como alcance de trabajo del piloto. Esta nota no autoriza por sí sola la publicación.
+
+Incluye diseño y desarrollo de una página con secciones **Inicio, Sobre mí, Servicios, Galería y Contacto**, adaptable a celulares, tablets y computadoras. La presentación personal debe contar su historia y experiencia; los servicios tendrán descripciones breves. La galería admite **hasta 30 fotografías** de trabajos reales autorizados. Se prevén botones de contacto por WhatsApp e Instagram, configuración SEO básica y publicación/configuración de la página cuando se apruebe la versión final. El precio comunicado es **USD 150, pago único, sin abono mensual obligatorio**. La propuesta indica hosting estático y certificado HTTPS sin costo adicional; las condiciones del proveedor se comprobarán antes de publicar.
+
+El costo del dominio **no está incluido** en los USD 150: se abona aparte y se renueva anualmente. Su disponibilidad y precio se confirmarán antes de comprarlo. La configuración para aparecer en Google comprende metadatos e indexación básica, sin prometer posición ni fecha de aparición. No comprar ni conectar un dominio, ni publicar la web, sin autorización explícita.
+
+La demo actual usa el nombre y la estética de la propuesta adjunta como referencia. La secuencia de secciones y los rótulos ilustrativos de servicios siguen el boceto compartido. **Organización, Ambientación y Coordinación no están confirmados como servicios reales de Amora.** Siguen pendientes las fotos autorizadas, el texto personal, los servicios reales, los trabajos reales, el número de WhatsApp, el logo final y la confirmación de los canales de consulta. Los marcadores de posición y `noindex` deben mantenerse hasta resolverlos.
+
+Es una página única sin panel de administración, reservas ni pagos online. Las futuras actualizaciones de fotografías se pueden presupuestar por separado. Galerías organizadas por tipo de evento, testimonios y filtros pertenecían a la opción premium de la propuesta; no forman parte de esta implementación.

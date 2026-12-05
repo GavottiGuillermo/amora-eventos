@@ -1,0 +1,22 @@
+---
+import { Image } from 'astro:assets';
+import type { Project } from '../content/types';
+interface Props { projects: Project[]; demo: boolean }
+const { projects, demo } = Astro.props;
+---
+
+{projects.length > 0 && <section class="section portfolio-section" id="trabajos" aria-labelledby="portfolio-title"><div class="shell">
+  <div class="section-intro">
+    <div><p class="eyebrow">Galería</p><h2 id="portfolio-title">Catálogo visual</h2></div>
+    {demo && <p>Fotos recibidas para esta primera revisión. Falta confirmar los permisos de uso, el nombre de cada evento y la participación de Amora.</p>}
+  </div>
+  {projects.map(project => <section class="project-group" aria-labelledby={`project-${project.id}`}>
+    <div class="project-heading">
+      <div><p class="eyebrow">Selección de fotos</p><h3 id={`project-${project.id}`}>{project.title}</h3></div>
+      {project.description && <p>{project.description}</p>}
+    </div>
+    <div class="gallery-grid">{[project.cover, ...project.photos].map((visual, index) => <figure class:list={['gallery-card', { 'gallery-card-cover': index === 0 }]}>
+      <Image src={visual.image} alt={visual.alt} widths={[400, 700, 1100]} sizes={index === 0 ? '(max-width: 700px) 100vw, 65vw' : '(max-width: 700px) 100vw, 32vw'} loading="lazy" />
+    </figure>)}</div>
+  </section>)}
+</div></section>}

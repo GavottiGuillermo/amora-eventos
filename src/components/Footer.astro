@@ -1,0 +1,6 @@
+---
+import type { SiteData } from '../content/types';
+interface Props { site: SiteData }
+const { site } = Astro.props;
+---
+<footer class="site-footer"><div class="shell footer-inner"><span>{site.brand.name}</span><span>{site.demo ? 'Demo en revisión · no publicar comercialmente' : 'Portfolio'}</span><a href="#inicio">Volver arriba</a></div></footer>

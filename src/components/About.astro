@@ -1,0 +1,11 @@
+---
+import { Image } from 'astro:assets';
+import type { SiteData } from '../content/types';
+interface Props { about: SiteData['about'] }
+const { about } = Astro.props;
+---
+{about && <section class="section shell about" id="nosotros" aria-labelledby="about-title">
+  <div class="about-copy"><p class="eyebrow">Presentación</p><h2 id="about-title">{about.heading}</h2><p>{about.text}</p>{about.placeholder && <span class="pending-label">Texto pendiente de la clienta</span>}</div>
+  {about.visual && <figure><Image src={about.visual.image} alt={about.visual.alt} loading="lazy" />{about.visual.placeholder && <figcaption>Imagen de muestra · pendiente</figcaption>}</figure>}
+  {!about.visual && <div class="about-art" aria-hidden="true"></div>}
+</section>}

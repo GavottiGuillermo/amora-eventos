@@ -1,0 +1,18 @@
+---
+import { Image } from 'astro:assets';
+import type { SiteData } from '../content/types';
+interface Props { site: SiteData }
+const { site } = Astro.props;
+---
+<section class="hero shell" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    {site.hero.eyebrow && <p class="eyebrow">{site.hero.eyebrow}</p>}
+    <h1 id="hero-title">{site.hero.heading}</h1>
+    <p class="lead">{site.hero.description}</p>
+    <a class="button" href={site.features.gallery && site.projects.length ? '#trabajos' : '#contacto'}>{site.features.gallery && site.projects.length ? 'Explorar catálogo' : 'Ir a contacto'}</a>
+  </div>
+  <figure class="hero-visual">
+    <Image src={site.hero.visual.image} alt={site.hero.visual.alt} widths={[480, 760, 1000]} sizes="(max-width: 800px) 100vw, 45vw" loading="eager" fetchpriority="high" />
+    {site.hero.visual.placeholder && <figcaption>Imagen de muestra · reemplazar por foto autorizada</figcaption>}
+  </figure>
+</section>

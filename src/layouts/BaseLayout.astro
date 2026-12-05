@@ -1,0 +1,31 @@
+---
+import '../styles/global.css';
+import '../styles/theme.css';
+import type { SiteData } from '../content/types';
+interface Props { site: SiteData }
+const { site } = Astro.props;
+const canonical = site.seo.siteUrl ? new URL(Astro.url.pathname, site.seo.siteUrl).toString() : undefined;
+const ogImage = site.seo.siteUrl && site.seo.socialImage ? new URL(site.seo.socialImage.image.src, site.seo.siteUrl).toString() : undefined;
+---
+<!doctype html>
+<html lang={site.brand.locale} data-theme={site.theme}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content={site.theme === 'editorial-fotografica' ? '#fffaf8' : '#faf5f0'} />
+    <title>{site.seo.title}</title>
+    <meta name="description" content={site.seo.description} />
+    {site.demo && <meta name="robots" content="noindex,nofollow" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={site.seo.title} />
+    <meta property="og:description" content={site.seo.description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <slot />
+  </body>
+</html>

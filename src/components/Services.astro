@@ -1,0 +1,9 @@
+---
+import type { Service } from '../content/types';
+interface Props { services: Service[] }
+const { services } = Astro.props;
+---
+{services.length > 0 && <section class="section shell" id="servicios" aria-labelledby="services-title">
+  <p class="eyebrow">Qué hacemos</p><h2 id="services-title">Servicios</h2>
+  <div class="services-grid">{services.map(service => <article class="service-card"><h3>{service.title}</h3><p>{service.description}</p>{service.placeholder && <span class="pending-label">Servicio ilustrativo · confirmar con el cliente</span>}</article>)}</div>
+</section>}

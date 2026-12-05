@@ -1,0 +1,27 @@
+:root,
+:root[data-theme='editorial-fotografica'] {
+  --background: #fffaf8;
+  --surface: #fff3f2;
+  --text: #302225;
+  --muted: #5d4c50;
+  --accent: #934d60;
+  --accent-text: #fffdfb;
+  --line: #e7c8c8;
+  --display-font: Georgia, 'Times New Roman', serif;
+  --body-font: Arial, Helvetica, sans-serif;
+  --space-section: clamp(4rem, 9vw, 8rem);
+  --radius: 0.25rem;
+}
+:root[data-theme='editorial-creativa'] {
+  --background: #faf5f0;
+  --surface: #fffaf6;
+  --text: #342e31;
+  --muted: #62575c;
+  --accent: #8b4c6d;
+  --accent-text: #fffaf6;
+  --line: #e2d5db;
+  --display-font: Georgia, 'Times New Roman', serif;
+  --body-font: Arial, Helvetica, sans-serif;
+  --space-section: clamp(4rem, 9vw, 8rem);
+  --radius: 0.5rem;
+}

@@ -1,0 +1,38 @@
+---
+import type { SiteData } from '../content/types';
+import { Image } from 'astro:assets';
+interface Props { site: SiteData }
+const { site } = Astro.props;
+---
+<header class="site-header" id="inicio">
+  <div class="shell header-inner">
+    <a class="wordmark" href="#inicio" aria-label={`${site.brand.name}${site.brand.tagline ? ` ${site.brand.tagline}` : ''}, ir al inicio`}>{site.brand.logo ? <Image src={site.brand.logo.image} alt={site.brand.logo.alt} class="brand-logo" /> : <><span class="wordmark-name">{site.brand.name}</span>{site.brand.tagline && <span class="wordmark-tagline">{site.brand.tagline}</span>}</>}</a>
+    <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
+      <a href="#inicio">Inicio</a>
+      {site.about && <a href="#nosotros">Sobre mí</a>}
+      {site.services.length > 0 && <a href="#servicios">Servicios</a>}
+      {site.features.gallery && site.projects.length > 0 && <a href="#trabajos">Galería</a>}
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+<script>
+  const button = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const nav = document.querySelector<HTMLElement>('.site-nav');
+  if (button && nav) {
+    const setOpen = (open: boolean) => {
+      button.setAttribute('aria-expanded', String(open));
+      button.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+      nav.classList.toggle('is-open', open);
+    };
+    button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
+    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        button.focus();
+      }
+    });
+  }
+</script>

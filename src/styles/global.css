@@ -1,0 +1,105 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--background); color: var(--text); font: 1rem/1.65 var(--body-font); }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+button { font: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.skip-link { position: absolute; top: -5rem; left: 1rem; z-index: 100; padding: .6rem 1rem; background: var(--text); color: var(--background); }
+.skip-link:focus { top: 1rem; }
+.shell { width: min(100% - 2.5rem, 76rem); margin-inline: auto; }
+
+.site-header { position: relative; z-index: 10; background: var(--background); border-bottom: 1px solid var(--line); }
+.header-inner { min-height: 5.5rem; display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+.wordmark { display: inline-flex; flex-direction: column; align-items: center; font-family: var(--display-font); text-decoration: none; line-height: 1; }
+.wordmark-name { font-size: clamp(1.65rem, 3vw, 2.35rem); font-style: italic; letter-spacing: -.06em; }
+.wordmark-tagline { margin-top: .38rem; font: 600 .58rem/1 var(--body-font); letter-spacing: .35em; text-transform: uppercase; }
+.brand-logo { width: auto; height: 3rem; max-width: 12rem; object-fit: contain; }
+.site-nav { display: flex; align-items: center; gap: clamp(1rem, 2.5vw, 2.5rem); }
+.site-nav a { font-size: .95rem; text-decoration: none; }
+.site-nav a:hover { text-decoration: underline; text-underline-offset: .4rem; }
+.menu-toggle { display: none; }
+
+.hero { position: relative; isolation: isolate; display: grid; align-items: center; gap: clamp(2rem, 5vw, 6rem); padding-block: clamp(3.5rem, 8vw, 7rem); }
+:root[data-theme='editorial-fotografica'] .hero::before { content: ''; position: absolute; z-index: -1; top: 1rem; right: -1rem; width: min(27vw, 20rem); aspect-ratio: 1; background: url('../assets/floral-accent.svg') center / contain no-repeat; opacity: .7; pointer-events: none; }
+.eyebrow { margin: 0 0 1rem; color: var(--accent); font-size: .85rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+h1, h2, h3, p, figure { margin-top: 0; }
+h1, h2, h3 { font-family: var(--display-font); font-weight: 400; line-height: 1.06; letter-spacing: -.045em; }
+h1 { max-width: 12ch; margin-bottom: 1.5rem; font-size: clamp(3.1rem, 9vw, 6.8rem); }
+h2 { margin-bottom: 1.5rem; font-size: clamp(2.7rem, 6vw, 5rem); }
+h3 { margin-bottom: .5rem; font-size: clamp(1.75rem, 3vw, 2.4rem); }
+.lead { max-width: 38rem; margin-bottom: 2rem; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.25rem); }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 3.2rem; padding: .8rem 1.5rem; border-radius: 99rem; background: var(--accent); color: var(--accent-text); font-size: .96rem; font-weight: 700; text-align: center; text-decoration: none; }
+.button:hover { filter: brightness(.88); }
+.hero-visual { position: relative; margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 48% 48% .4rem .4rem; overflow: hidden; }
+.hero-visual img { width: 100%; aspect-ratio: 5/6; object-fit: cover; }
+.hero-visual figcaption, .image-tag { position: absolute; bottom: .85rem; left: .85rem; right: .85rem; width: fit-content; max-width: calc(100% - 1.7rem); margin: 0; padding: .35rem .7rem; border-radius: 99rem; background: var(--text); color: var(--background); font: 600 .8rem/1.3 var(--body-font); }
+
+.section { padding-block: var(--space-section); }
+.services-grid, .gallery-grid { display: grid; gap: 1.5rem; }
+.service-card { min-height: 15rem; padding: 2rem; border: 1px solid var(--line); background: var(--surface); }
+.service-card p, .section-intro > p, .about p { color: var(--muted); }
+.portfolio-section { background: var(--surface); }
+.section-intro { margin-bottom: 2rem; }
+.section-intro > p { max-width: 34rem; }
+.gallery-card { min-width: 0; margin: 0; }
+.gallery-visual { position: relative; overflow: hidden; background: var(--background); border: 1px solid var(--line); border-radius: .3rem; }
+.gallery-visual img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+.gallery-caption { display: flex; flex-direction: column; gap: .3rem; padding: 1rem .1rem 0; }
+.gallery-caption .eyebrow { margin: 0; font-size: .76rem; }
+.gallery-caption strong { font: 400 clamp(1.45rem, 3vw, 2rem)/1.2 var(--display-font); }
+.gallery-caption > span:last-child:not(.eyebrow) { color: var(--muted); }
+.project-group + .project-group { margin-top: clamp(3.5rem, 7vw, 6rem); }
+.project-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem 2rem; margin-bottom: 1.5rem; border-top: 1px solid var(--line); padding-top: 1.5rem; }
+.project-heading h3 { margin-bottom: 0; }
+.project-heading p:last-child { max-width: 29rem; margin-bottom: 0; color: var(--muted); }
+.project-group .gallery-grid { gap: .75rem; }
+.project-group .gallery-card { overflow: hidden; background: var(--background); }
+.project-group .gallery-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.project-group .gallery-card-cover img { aspect-ratio: 4 / 3; }
+
+.about { display: grid; align-items: center; gap: clamp(2rem, 6vw, 6rem); }
+.about-copy { max-width: 38rem; }
+.about-art { min-height: 22rem; border: 1px solid var(--line); border-radius: 48% 48% .4rem .4rem; background: var(--surface); }
+:root[data-theme='editorial-fotografica'] .about-art { background: var(--surface) url('../assets/floral-accent.svg') center / 75% auto no-repeat; }
+.about figure { margin: 0; }
+.about figure img { width: 100%; }
+.pending-label { display: inline-block; padding: .4rem .8rem; border: 1px solid var(--line); border-radius: 99rem; color: var(--muted); font-size: .82rem; font-weight: 700; }
+
+.contact-section { background: var(--text); color: var(--background); }
+.contact-inner { padding-block: var(--space-section); }
+.contact-section .eyebrow, .contact-section p { color: var(--background); }
+.contact-section h2 { max-width: 12ch; }
+.contact-section p:not(.eyebrow) { max-width: 38rem; }
+.contact-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+.button-light { margin: 0; background: var(--background); color: var(--text); }
+.contact-pending { padding: .7rem 0; border-bottom: 1px solid currentColor; color: var(--background); font-size: .9rem; }
+.contact-email { margin-top: 1.25rem; }
+.site-footer { border-top: 1px solid var(--line); }
+.footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .8rem; padding-block: 2rem; font-size: .85rem; }
+
+@media (min-width: 700px) {
+  .hero { grid-template-columns: 1fr 1fr; }
+  .services-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .project-group .gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .project-group .gallery-card-cover { grid-column: span 2; grid-row: span 2; }
+  .project-group .gallery-card-cover img { height: 100%; aspect-ratio: auto; }
+  .section-intro { display: flex; align-items: end; justify-content: space-between; gap: 2rem; }
+  .about { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 699px) {
+  .header-inner { min-height: 4.5rem; }
+  .menu-toggle { display: flex; flex-direction: column; justify-content: center; gap: .4rem; width: 2.8rem; height: 2.8rem; padding: .6rem; border: 1px solid var(--text); border-radius: .3rem; background: transparent; cursor: pointer; }
+  .menu-toggle span { width: 100%; height: 2px; background: var(--text); }
+  .site-nav { position: absolute; top: 100%; left: 0; right: 0; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 1rem 1.25rem; border-bottom: 1px solid var(--line); background: var(--background); }
+  .site-nav.is-open { display: flex; }
+  .site-nav a { padding: .8rem 0; }
+  .hero { padding-top: 3rem; }
+  :root[data-theme='editorial-fotografica'] .hero::before { width: 8rem; }
+  .about-art { min-height: 16rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
