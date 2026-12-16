@@ -1,6 +1,6 @@
 import type { SiteData } from './types';
 import heroImage from '../assets/amora/IMG_5640.webp';
-import anaPortrait from '../assets/amora/IMG_2526.webp';
+import anaPortrait from '../assets/amora/IMG_2538.webp';
 import cateringPhoto from '../assets/amora/catering-picadas.png';
 import floral1 from '../assets/amora/IMG_5601.webp';
 import floral2 from '../assets/amora/IMG_5611.webp';
@@ -101,7 +101,7 @@ export const site: SiteData = {
       'Así nació Amora, un proyecto que crece con dedicación y amor por lo que hago.'
     ],
     location: 'Zárate y Campana, Buenos Aires',
-    visual: { image: anaPortrait, alt: 'Ana sonríe al aire libre junto a una pileta' }
+    visual: { image: anaPortrait, alt: 'Ana sonríe sentada en el apoyabrazos de un sillón' }
   },
   contact: {
     primary: 'whatsapp',
