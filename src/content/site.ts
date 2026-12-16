@@ -1,4 +1,5 @@
 import type { SiteData } from './types';
+import amoraLogo from '../assets/amora-logo-transparente.png';
 import heroImage from '../assets/amora/IMG_5640.webp';
 import anaPortrait from '../assets/amora/IMG_2538.webp';
 import cateringPhoto from '../assets/amora/catering-picadas.png';
@@ -20,7 +21,12 @@ import rosa5 from '../assets/amora/IMG_5658.webp';
 import rosa6 from '../assets/amora/IMG_5660.webp';
 
 export const site: SiteData = {
-  brand: { name: 'Amora', tagline: 'Event Planner', locale: 'es-AR' },
+  brand: {
+    name: 'Amora',
+    tagline: 'Event Planner',
+    locale: 'es-AR',
+    logo: { image: amoraLogo, alt: 'Amora Event Planner', padded: true }
+  },
   seo: {
     title: 'Amora | Catálogo visual en revisión',
     description: 'Vista preliminar del catálogo visual de Amora. Contenido, fotografías y datos comerciales sujetos a confirmación.'

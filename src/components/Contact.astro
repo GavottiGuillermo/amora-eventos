@@ -2,9 +2,12 @@
 import type { SiteData } from '../content/types';
 import { contactLinks } from '../lib/contact';
 import ConsultationForm from './ConsultationForm.astro';
+import WhatsAppIcon from '../assets/whatsapp.svg';
+import InstagramIcon from '../assets/instagram.svg';
 interface Props { site: SiteData }
 const { site } = Astro.props;
 const links = contactLinks(site.contact);
+const icons = { whatsapp: WhatsAppIcon, instagram: InstagramIcon };
 const pendingNotice = site.contact.whatsappPending
   ? 'Demo en revisión: falta confirmar el número de WhatsApp y el uso de Instagram para consultas.'
   : 'Demo en revisión: datos de contacto pendientes.';
@@ -19,7 +22,13 @@ const intro = site.demo && !links.some(link => link.kind === 'whatsapp')
       <h2 id="contact-title">{site.contact.heading ?? 'Hablemos.'}</h2>
       <p>{intro}</p>
       <div class="contact-actions">
-        {links.map(link => <a class="button" href={link.href} target="_blank" rel="noopener noreferrer">{site.demo && link.kind === 'instagram' ? 'Ver perfil de Instagram' : link.label}</a>)}
+        {links.map(link => {
+          const Icon = icons[link.kind];
+          return <a class="button contact-button" href={link.href} target="_blank" rel="noopener noreferrer">
+            <Icon class="contact-icon" aria-hidden="true" focusable="false" />
+            <span>{site.demo && link.kind === 'instagram' ? 'Ver perfil de Instagram' : link.label}</span>
+          </a>;
+        })}
         {site.demo && site.contact.whatsappPending && !site.contact.whatsapp && <span class="contact-pending">WhatsApp · número pendiente</span>}
       </div>
       {site.contact.email && <p class="contact-email"><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></p>}

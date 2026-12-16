@@ -29,7 +29,7 @@ export type Contact = {
   whatsappPending?: boolean;
 };
 export type SiteData = {
-  brand: { name: string; tagline?: string; logo?: Visual; locale: string };
+  brand: { name: string; tagline?: string; logo?: Visual & { padded?: boolean }; locale: string };
   seo: { title: string; description: string; siteUrl?: string; socialImage?: Visual };
   theme: ThemeName;
   hero: { eyebrow?: string; heading: string; headingEmphasis?: string; description: string; visual: Visual };

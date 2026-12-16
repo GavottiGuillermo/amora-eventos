@@ -4,7 +4,8 @@ import type { SiteData } from '../content/types';
 interface Props { services: SiteData['services']; intro?: SiteData['servicesIntro']; demo: boolean }
 const { services, intro, demo } = Astro.props;
 ---
-{services.length > 0 && <section class="section shell" id="servicios" aria-labelledby="services-title" tabindex="-1">
+{services.length > 0 && <div class="services-section">
+<section class="section shell" id="servicios" aria-labelledby="services-title" tabindex="-1">
   <h2 id="services-title">{intro?.heading ?? 'Servicios'}</h2>
   {intro?.description && <p class="lead">{intro.description}</p>}
   <div class="services-grid">
@@ -66,4 +67,5 @@ const { services, intro, demo } = Astro.props;
       </div>}
     </section>;
   })}
-</section>}
+</section>
+</div>}

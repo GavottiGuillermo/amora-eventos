@@ -24,6 +24,7 @@
   --accent: var(--heading);
   --accent-text: #fffdf8;
   --rose: #793d48;
+  --services-background: #f1eae0;
   --contact-background: #f3e6e3;
   --line: #e1ccc7;
   --viewer-background: #24291e;
@@ -41,6 +42,7 @@
   --accent: #8b4c6d;
   --accent-text: #fffaf6;
   --rose: var(--accent);
+  --services-background: #f3e9e0;
   --contact-background: #f3e6ec;
   --line: #e2d5db;
   --viewer-background: #20191b;
