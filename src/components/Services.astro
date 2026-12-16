@@ -4,32 +4,66 @@ import type { SiteData } from '../content/types';
 interface Props { services: SiteData['services']; intro?: SiteData['servicesIntro']; demo: boolean }
 const { services, intro, demo } = Astro.props;
 ---
-{services.length > 0 && <section class="section shell" id="servicios" aria-labelledby="services-title">
+{services.length > 0 && <section class="section shell" id="servicios" aria-labelledby="services-title" tabindex="-1">
   <h2 id="services-title">{intro?.heading ?? 'Servicios'}</h2>
   {intro?.description && <p class="lead">{intro.description}</p>}
   <div class="services-grid">
-    {services.map(({ title, description, visual, placeholder }) => {
+    {services.map(({ title, description, visual, detail, placeholder }) => {
       const width = Math.min(900, visual?.image.width ?? 900);
       const widths = [240, 400, 640].filter(size => size < width);
+      const CardContent = detail ? 'a' : 'div';
       return <article class:list={['service-card', { 'service-card--text': !visual, 'service-card--branded': visual?.branded }]}>
-        {visual && <div class:list={['service-visual', { 'photo-frame': !visual.branded }]}>
-          <Image
-            src={visual.image}
-            alt={visual.alt}
-            widths={[...widths, width]}
-            sizes="(min-width: 1256px) 596px, (min-width: 360px) calc(50vw - 2rem), calc(100vw - 2.5rem)"
-            width={width}
-            loading="lazy"
-          />
-          {visual.placeholder && <span class="image-tag">Imagen de muestra</span>}
-        </div>}
-        <div class="service-copy">
-          <h3>{title}</h3>
-          <p>{description}</p>
-          {placeholder && <span class="pending-label">Servicio ilustrativo · confirmar con el cliente</span>}
-        </div>
+        <CardContent
+          class="service-card-content"
+          href={detail ? `#${detail.id}` : undefined}
+          aria-labelledby={detail ? `tarjeta-${detail.id}` : undefined}
+        >
+          {visual && <div class:list={['service-visual', { 'photo-frame': !visual.branded }]}>
+            <Image
+              src={visual.image}
+              alt={visual.alt}
+              widths={[...widths, width]}
+              sizes="(min-width: 1256px) 596px, (min-width: 360px) calc(50vw - 2rem), calc(100vw - 2.5rem)"
+              width={width}
+              loading="lazy"
+            />
+            {visual.placeholder && <span class="image-tag">Imagen de muestra</span>}
+          </div>}
+          <div class="service-copy">
+            <h3 id={detail ? `tarjeta-${detail.id}` : undefined}>{title}</h3>
+            <p>{description}</p>
+            {detail && <span class="service-card-action">Ver detalles <span aria-hidden="true">→</span></span>}
+            {placeholder && <span class="pending-label">Servicio ilustrativo · confirmar con el cliente</span>}
+          </div>
+        </CardContent>
       </article>;
     })}
   </div>
   {demo && services.some(service => service.visual) && <p class="services-note">Imágenes de referencia. La participación de Amora está pendiente de confirmación.</p>}
+  {services.map(({ title, detail, visual }) => {
+    if (!detail) return null;
+    const photos = detail.photos ?? (visual ? [visual] : []);
+    return <section class="service-detail" id={detail.id} aria-labelledby={`titulo-${detail.id}`} tabindex="-1">
+      <div class="service-detail-copy">
+        <h3 id={`titulo-${detail.id}`}>{title}</h3>
+        {detail.text.map(paragraph => <p>{paragraph}</p>)}
+        <div class="service-detail-actions">
+          <a class="button" href="#contacto">Consultar por este servicio</a>
+          <a href="#servicios">Volver a Servicios</a>
+        </div>
+      </div>
+      {photos.length > 0 && <div class="service-detail-photos">
+        {photos.map(photo => <div class:list={['service-detail-photo', { 'photo-frame': !photo.branded, 'service-detail-photo--branded': photo.branded }]}>
+          <Image
+            src={photo.image}
+            alt={photo.alt}
+            widths={[360, 540, 760].filter(width => width <= photo.image.width)}
+            sizes="(min-width: 900px) 300px, (min-width: 600px) 45vw, calc(100vw - 5rem)"
+            width={Math.min(760, photo.image.width)}
+            loading="lazy"
+          />
+        </div>)}
+      </div>}
+    </section>;
+  })}
 </section>}

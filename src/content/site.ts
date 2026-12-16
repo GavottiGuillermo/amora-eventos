@@ -40,22 +40,62 @@ export const site: SiteData = {
     {
       title: 'Organización y producción',
       description: 'Planificación, coordinación de proveedores y supervisión durante el evento.',
-      visual: { image: rosa2, alt: 'Vista frontal del escenario de la Feria del Libro con sillones y luces rosas' }
+      visual: { image: rosa2, alt: 'Vista frontal del escenario de la Feria del Libro con sillones y luces rosas' },
+      detail: {
+        id: 'organizacion-y-produccion',
+        text: [
+          'La planificación empieza por definir el objetivo del evento, la fecha y el espacio. Con esos datos organizamos el cronograma y coordinamos los proveedores y servicios que requiere la propuesta.',
+          'Durante el evento supervisamos el desarrollo de la jornada y coordinamos los ajustes que surjan.'
+        ],
+        photos: [
+          { image: rosa3, alt: 'Vista lateral del escenario con sillones y mesas' },
+          { image: rosa6, alt: 'Mesas y sillas rosas frente al escenario' }
+        ]
+      }
     },
     {
       title: 'Diseño y ambientación',
       description: 'Diseño de mesas, escenarios, sectores temáticos y espacios para fotos.',
-      visual: { image: floral1, alt: 'Flores y objetos decorativos en estantes blancos en la Feria del Libro' }
+      visual: { image: floral1, alt: 'Flores y objetos decorativos en estantes blancos en la Feria del Libro' },
+      detail: {
+        id: 'diseno-y-ambientacion',
+        text: [
+          'Diseñamos la ambientación a partir del espacio y de lo que querés transmitir. Elegimos una paleta y materiales que den coherencia a las mesas, los arreglos y el mobiliario.',
+          'Según el evento, la propuesta puede incluir el diseño de un escenario, rincones temáticos o un espacio para fotos.'
+        ],
+        photos: [
+          { image: floral2, alt: 'Detalle de flores y elementos decorativos en estantes blancos' },
+          { image: floral3, alt: 'Arreglo floral en una estructura blanca' }
+        ]
+      }
     },
     {
       title: 'Eventos y celebraciones',
       description: 'Celebraciones y encuentros para familias, instituciones y empresas.',
-      visual: { image: futbol2, alt: 'Mesa de cumpleaños con temática de fútbol y banderas argentinas' }
+      visual: { image: futbol2, alt: 'Mesa de cumpleaños con temática de fútbol y banderas argentinas' },
+      detail: {
+        id: 'eventos-y-celebraciones',
+        text: [
+          'Preparamos propuestas para cumpleaños, reuniones familiares, jornadas comunitarias y eventos de empresas e instituciones. Adaptamos el formato al lugar y a quienes van a participar.',
+          'En una celebración temática, la mesa, los centros y el espacio para las fotos pueden compartir una misma idea.'
+        ],
+        photos: [
+          { image: futbol3, alt: 'Vista lateral de la mesa con vajilla y decoración de fútbol' },
+          { image: futbol4, alt: 'Detalle de la vajilla y los centros de mesa futboleros' }
+        ]
+      }
     },
     {
       title: 'Catering y encuentros',
       description: 'Desayunos empresariales, coffee breaks, meriendas, cócteles y catering para eventos.',
-      visual: { image: cateringPhoto, alt: 'Bandejas de picadas con fiambres, quesos y banderas argentinas', branded: true }
+      visual: { image: cateringPhoto, alt: 'Bandejas de picadas con fiambres, quesos y banderas argentinas', branded: true },
+      detail: {
+        id: 'catering-y-encuentros',
+        text: [
+          'Ofrecemos catering para desayunos empresariales, coffee breaks, meriendas y cócteles. La propuesta se arma según el horario, la cantidad de invitados y el tipo de encuentro.',
+          'También podemos incorporar opciones para compartir, como bandejas de picadas.'
+        ]
+      }
     }
   ],
   projects: [

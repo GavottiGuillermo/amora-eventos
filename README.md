@@ -26,6 +26,7 @@ npm run preview
 - Los componentes están en `src/components/`. Hacé clic en la foto de un evento para abrir su galería a pantalla completa. Podés recorrerla con las flechas laterales, con el teclado o deslizando en el celular. Cerrala con la cruz o con Escape.
 - El marco de las fotos se aplica desde `src/styles/global.css` con un degradado y el PNG transparente `src/assets/amora-logo-transparente.png`. Las fotos se conservan como archivos separados.
 - La portada usa `hero.visual` de fondo. Las tarjetas de Servicios toman sus fotos de `services[].visual` y aplican el tono cálido desde CSS. Con `branded: true` muestran la foto completa con su marca incorporada.
+- El campo `services[].detail` define el enlace, los párrafos y las fotos de la ficha que se abre al seleccionar una tarjeta de Servicios.
 - WhatsApp es el canal principal y usa el número internacional confirmado en `contact.whatsapp`. El enlace se construye en `src/lib/contact.ts` con el texto de `contact.message` como mensaje inicial. En la demo, el otro botón lleva al perfil de Instagram.
 - El formulario de consultas usa Formspree. Para activarlo, definí `FORMSPREE_FORM_ID` con el identificador que aparece después de `https://formspree.io/f/` en el panel de Formspree y volvé a compilar. Usá `.env.local` en desarrollo o una variable del entorno de compilación de GitHub Actions. El correo destinatario se verifica y configura en Formspree. Mientras falta el identificador, los envíos por correo están deshabilitados.
 

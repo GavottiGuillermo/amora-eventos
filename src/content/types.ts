@@ -2,7 +2,14 @@ import type { ImageMetadata } from 'astro';
 
 export type ThemeName = 'editorial-fotografica' | 'editorial-creativa';
 export type Visual = { image: ImageMetadata; alt: string; placeholder?: boolean };
-export type Service = { title: string; description: string; visual?: Visual & { branded?: boolean }; placeholder?: boolean };
+type ServicePhoto = Visual & { branded?: boolean };
+export type Service = {
+  title: string;
+  description: string;
+  visual?: ServicePhoto;
+  detail?: { id: string; text: string[]; photos?: ServicePhoto[] };
+  placeholder?: boolean;
+};
 export type Project = {
   id: string;
   title: string;
