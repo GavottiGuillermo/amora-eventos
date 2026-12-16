@@ -12,6 +12,12 @@ const activeSite = site;
 ---
 <BaseLayout site={activeSite}>
   <Header site={activeSite} />
-  <main id="contenido"><Hero site={activeSite} /><About about={activeSite.about} /><Services services={activeSite.services} />{activeSite.features.gallery && <Portfolio projects={activeSite.projects} demo={activeSite.demo} />}<Contact site={activeSite} /></main>
+  <main id="contenido">
+    <Hero site={activeSite} />
+    <About about={activeSite.about} />
+    <Services services={activeSite.services} intro={activeSite.servicesIntro} demo={activeSite.demo} />
+    {activeSite.features.gallery && <Portfolio projects={activeSite.projects} demo={activeSite.demo} />}
+    <Contact site={activeSite} />
+  </main>
   <Footer site={activeSite} />
 </BaseLayout>

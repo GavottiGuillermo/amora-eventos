@@ -3,16 +3,32 @@ import { Image } from 'astro:assets';
 import type { SiteData } from '../content/types';
 interface Props { site: SiteData }
 const { site } = Astro.props;
+const hasGallery = site.features.gallery && site.projects.length > 0;
+const action = site.services.length > 0
+  ? { href: '#servicios', label: 'Explorar servicios' }
+  : hasGallery
+    ? { href: '#trabajos', label: 'Explorar catálogo' }
+    : { href: '#contacto', label: 'Ir a contacto' };
 ---
-<section class="hero shell" aria-labelledby="hero-title">
-  <div class="hero-copy">
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-copy shell">
     {site.hero.eyebrow && <p class="eyebrow">{site.hero.eyebrow}</p>}
-    <h1 id="hero-title">{site.hero.heading}</h1>
+    <h1 id="hero-title">
+      {site.hero.heading}{site.hero.headingEmphasis && <>{' '}<em class="hero-emphasis">{site.hero.headingEmphasis}</em></>}
+    </h1>
     <p class="lead">{site.hero.description}</p>
-    <a class="button" href={site.features.gallery && site.projects.length ? '#trabajos' : '#contacto'}>{site.features.gallery && site.projects.length ? 'Explorar catálogo' : 'Ir a contacto'}</a>
+    <a class="button hero-button" href={action.href}>{action.label}</a>
   </div>
-  <figure class="hero-visual">
-    <Image src={site.hero.visual.image} alt={site.hero.visual.alt} widths={[480, 760, 1000]} sizes="(max-width: 800px) 100vw, 45vw" loading="eager" fetchpriority="high" />
+  <figure class="hero-visual photo-frame">
+    <Image
+      src={site.hero.visual.image}
+      alt={site.hero.visual.alt}
+      widths={[640, 960, 1280, 1600]}
+      sizes="(min-width: 700px) 100vw, 680px"
+      width={1600}
+      loading="eager"
+      fetchpriority="high"
+    />
     {site.hero.visual.placeholder && <figcaption>Imagen de muestra · reemplazar por foto autorizada</figcaption>}
   </figure>
 </section>

@@ -1,13 +1,33 @@
+@font-face {
+  font-family: 'Bodoni Moda';
+  src: url('../assets/fonts/bodoni-moda-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Bodoni Moda';
+  src: url('../assets/fonts/bodoni-moda-latin-italic.woff2') format('woff2');
+  font-style: italic;
+  font-weight: 400 600;
+  font-display: swap;
+}
+
 :root,
 :root[data-theme='editorial-fotografica'] {
-  --background: #fffaf8;
-  --surface: #fff3f2;
-  --text: #302225;
-  --muted: #5d4c50;
-  --accent: #934d60;
-  --accent-text: #fffdfb;
-  --line: #e7c8c8;
-  --display-font: Georgia, 'Times New Roman', serif;
+  --background: #f8f6f0;
+  --surface: #fffdf8;
+  --text: #303b29;
+  --muted: #454f39;
+  --heading: #465435;
+  --accent: var(--heading);
+  --accent-text: #fffdf8;
+  --rose: #793d48;
+  --contact-background: #f3e6e3;
+  --line: #e1ccc7;
+  --viewer-background: #24291e;
+  --display-font: 'Bodoni Moda', 'Bodoni MT', Didot, Georgia, serif;
   --body-font: Arial, Helvetica, sans-serif;
   --space-section: clamp(4rem, 9vw, 8rem);
   --radius: 0.25rem;
@@ -17,9 +37,13 @@
   --surface: #fffaf6;
   --text: #342e31;
   --muted: #62575c;
+  --heading: var(--text);
   --accent: #8b4c6d;
   --accent-text: #fffaf6;
+  --rose: var(--accent);
+  --contact-background: #f3e6ec;
   --line: #e2d5db;
+  --viewer-background: #20191b;
   --display-font: Georgia, 'Times New Roman', serif;
   --body-font: Arial, Helvetica, sans-serif;
   --space-section: clamp(4rem, 9vw, 8rem);

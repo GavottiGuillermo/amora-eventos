@@ -1,3 +1,11 @@
 import { defineConfig } from 'astro/config';
 
-export default defineConfig({ output: 'static' });
+const pagesReview = process.env.AMORA_PAGES_REVIEW === '1';
+
+export default defineConfig({
+  output: 'static',
+  ...(pagesReview && {
+    site: 'https://gavottiguillermo.github.io',
+    base: '/amora-eventos'
+  })
+});

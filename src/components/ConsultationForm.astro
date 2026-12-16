@@ -1,0 +1,75 @@
+---
+interface Props { eventTypes: string[] }
+const { eventTypes } = Astro.props;
+const formId = import.meta.env.FORMSPREE_FORM_ID?.trim();
+const endpoint = formId && /^[a-z0-9]+$/.test(formId) ? `https://formspree.io/f/${formId}` : undefined;
+---
+
+<form
+  class="consultation-form"
+  method="post"
+  action={endpoint}
+  aria-labelledby="consultation-title"
+  aria-describedby={endpoint ? undefined : 'consultation-preview'}
+  data-consultation-form
+>
+  <h3 id="consultation-title">Dejanos tu consulta</h3>
+  {!endpoint && <p id="consultation-preview" class="consultation-note">Envío por correo pendiente de activar. Podés escribirnos por WhatsApp.</p>}
+  <fieldset disabled={!endpoint}>
+    <label>
+      Nombre
+      <input name="name" autocomplete="name" maxlength="100" required />
+    </label>
+    <label>
+      Correo electrónico
+      <input name="email" type="email" autocomplete="email" maxlength="254" required />
+    </label>
+    <label class="consultation-wide">
+      Tipo de evento
+      <select name="event_type" required>
+        <option value="" disabled selected>Elegí una opción</option>
+        {eventTypes.map(type => <option>{type}</option>)}
+        <option>Otra consulta</option>
+      </select>
+    </label>
+    <label class="consultation-wide">
+      Consulta
+      <textarea name="message" rows="4" maxlength="2000" required></textarea>
+    </label>
+    <button class="button consultation-wide" type="submit">Enviar consulta</button>
+  </fieldset>
+  <p class="consultation-status" role="status"></p>
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-consultation-form][action]');
+  const button = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+  const status = form?.querySelector<HTMLElement>('[role="status"]');
+
+  if (form && button && status) {
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (button.disabled) return;
+
+      button.disabled = true;
+      status.textContent = 'Enviando consulta…';
+
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: new FormData(form)
+        });
+
+        if (!response.ok) throw new Error('Formspree rechazó el envío.');
+
+        form.reset();
+        status.textContent = 'Recibimos tu consulta. Gracias por escribirnos.';
+      } catch {
+        status.textContent = 'No pudimos enviar la consulta. Probá de nuevo o escribinos por WhatsApp.';
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
+</script>

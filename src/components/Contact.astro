@@ -1,16 +1,29 @@
 ---
 import type { SiteData } from '../content/types';
 import { contactLinks } from '../lib/contact';
+import ConsultationForm from './ConsultationForm.astro';
 interface Props { site: SiteData }
 const { site } = Astro.props;
 const links = contactLinks(site.contact);
+const pendingNotice = site.contact.whatsappPending
+  ? 'Demo en revisión: falta confirmar el número de WhatsApp y el uso de Instagram para consultas.'
+  : 'Demo en revisión: datos de contacto pendientes.';
+const intro = site.demo && !links.some(link => link.kind === 'whatsapp')
+  ? pendingNotice
+  : 'Contanos qué estás imaginando.';
 ---
-<section class="contact-section" id="contacto" aria-labelledby="contact-title"><div class="shell contact-inner">
-  <p class="eyebrow">Contacto</p><h2 id="contact-title">{site.contact.heading ?? 'Hablemos.'}</h2>
-  <p>{site.demo ? (site.contact.whatsappPending ? 'Demo en revisión: falta confirmar el número de WhatsApp y el uso de Instagram para consultas.' : 'Demo en revisión: datos de contacto pendientes.') : 'Contanos qué estás imaginando.'}</p>
-  <div class="contact-actions">
-    {links.map(link => <a class="button button-light" href={link.href} target="_blank" rel="noopener noreferrer">{site.demo && link.kind === 'instagram' ? 'Ver perfil de Instagram' : link.label}</a>)}
-    {site.demo && site.contact.whatsappPending && !site.contact.whatsapp && <span class="contact-pending">WhatsApp · número pendiente</span>}
+<section class="contact-section" id="contacto" aria-labelledby="contact-title">
+  <div class="shell contact-inner">
+    <div class="contact-copy">
+      <p class="eyebrow">Contacto</p>
+      <h2 id="contact-title">{site.contact.heading ?? 'Hablemos.'}</h2>
+      <p>{intro}</p>
+      <div class="contact-actions">
+        {links.map(link => <a class="button" href={link.href} target="_blank" rel="noopener noreferrer">{site.demo && link.kind === 'instagram' ? 'Ver perfil de Instagram' : link.label}</a>)}
+        {site.demo && site.contact.whatsappPending && !site.contact.whatsapp && <span class="contact-pending">WhatsApp · número pendiente</span>}
+      </div>
+      {site.contact.email && <p class="contact-email"><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></p>}
+    </div>
+    <ConsultationForm eventTypes={site.services.filter(service => !service.placeholder).map(service => service.title)} />
   </div>
-  {site.contact.email && <p class="contact-email"><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></p>}
-</div></section>
+</section>

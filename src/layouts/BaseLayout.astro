@@ -4,6 +4,7 @@ import '../styles/theme.css';
 import type { SiteData } from '../content/types';
 interface Props { site: SiteData }
 const { site } = Astro.props;
+const favicon = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/favicon.svg`;
 const canonical = site.seo.siteUrl ? new URL(Astro.url.pathname, site.seo.siteUrl).toString() : undefined;
 const ogImage = site.seo.siteUrl && site.seo.socialImage ? new URL(site.seo.socialImage.image.src, site.seo.siteUrl).toString() : undefined;
 ---
@@ -12,7 +13,7 @@ const ogImage = site.seo.siteUrl && site.seo.socialImage ? new URL(site.seo.soci
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content={site.theme === 'editorial-fotografica' ? '#fffaf8' : '#faf5f0'} />
+    <meta name="theme-color" content={site.theme === 'editorial-fotografica' ? '#f8f6f0' : '#faf5f0'} />
     <title>{site.seo.title}</title>
     <meta name="description" content={site.seo.description} />
     {site.demo && <meta name="robots" content="noindex,nofollow" />}
@@ -22,7 +23,7 @@ const ogImage = site.seo.siteUrl && site.seo.socialImage ? new URL(site.seo.soci
     <meta property="og:description" content={site.seo.description} />
     {canonical && <meta property="og:url" content={canonical} />}
     {ogImage && <meta property="og:image" content={ogImage} />}
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={favicon} />
   </head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>

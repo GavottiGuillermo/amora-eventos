@@ -5,7 +5,26 @@ interface Props { about: SiteData['about'] }
 const { about } = Astro.props;
 ---
 {about && <section class="section shell about" id="nosotros" aria-labelledby="about-title">
-  <div class="about-copy"><p class="eyebrow">Presentación</p><h2 id="about-title">{about.heading}</h2><p>{about.text}</p>{about.placeholder && <span class="pending-label">Texto pendiente de la clienta</span>}</div>
-  {about.visual && <figure><Image src={about.visual.image} alt={about.visual.alt} loading="lazy" />{about.visual.placeholder && <figcaption>Imagen de muestra · pendiente</figcaption>}</figure>}
+  <div class="about-copy">
+    <p class="eyebrow">Sobre mí</p>
+    <h2 id="about-title">{about.heading}</h2>
+    {about.introduction && <p class="about-intro">{about.introduction}</p>}
+    {about.text.map(paragraph => <p>{paragraph}</p>)}
+    {about.location && <p class="about-location">{about.location}</p>}
+    {about.placeholder && <span class="pending-label">Texto pendiente de la clienta</span>}
+  </div>
+  {about.visual && <figure class="about-portrait">
+    <div class="photo-frame">
+      <Image
+        src={about.visual.image}
+        alt={about.visual.alt}
+        widths={[360, 480, 720, 960]}
+        sizes="(min-width: 1100px) 480px, (min-width: 700px) 45vw, min(480px, calc(100vw - 2.5rem))"
+        width={480}
+        loading="lazy"
+      />
+    </div>
+    {about.visual.placeholder && <figcaption>Imagen de muestra · pendiente</figcaption>}
+  </figure>}
   {!about.visual && <div class="about-art" aria-hidden="true"></div>}
 </section>}

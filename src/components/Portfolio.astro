@@ -1,22 +1,148 @@
 ---
-import { Image } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
 import type { Project } from '../content/types';
 interface Props { projects: Project[]; demo: boolean }
 const { projects, demo } = Astro.props;
+const galleries = await Promise.all(projects.map(async project => {
+  const photos = [project.cover, ...project.photos];
+  const fullSizePhotos = await Promise.all(photos.map(photo =>
+    getImage({ src: photo.image, width: 1440, format: 'webp' })
+  ));
+  return { project, photos, fullSizePhotos };
+}));
 ---
 
-{projects.length > 0 && <section class="section portfolio-section" id="trabajos" aria-labelledby="portfolio-title"><div class="shell">
-  <div class="section-intro">
-    <div><p class="eyebrow">Galería</p><h2 id="portfolio-title">Catálogo visual</h2></div>
-    {demo && <p>Fotos recibidas para esta primera revisión. Falta confirmar los permisos de uso, el nombre de cada evento y la participación de Amora.</p>}
-  </div>
-  {projects.map(project => <section class="project-group" aria-labelledby={`project-${project.id}`}>
-    <div class="project-heading">
-      <div><p class="eyebrow">Selección de fotos</p><h3 id={`project-${project.id}`}>{project.title}</h3></div>
-      {project.description && <p>{project.description}</p>}
+{galleries.length > 0 && <section class="section portfolio-section" id="trabajos" aria-labelledby="portfolio-title">
+  <div class="shell">
+    <div class="section-intro">
+      <h2 id="portfolio-title">Galería</h2>
+      {demo && projects.some(project => !project.confirmed) && <p>La participación de Amora en estos eventos está pendiente de confirmación.</p>}
     </div>
-    <div class="gallery-grid">{[project.cover, ...project.photos].map((visual, index) => <figure class:list={['gallery-card', { 'gallery-card-cover': index === 0 }]}>
-      <Image src={visual.image} alt={visual.alt} widths={[400, 700, 1100]} sizes={index === 0 ? '(max-width: 700px) 100vw, 65vw' : '(max-width: 700px) 100vw, 32vw'} loading="lazy" />
-    </figure>)}</div>
-  </section>)}
-</div></section>}
+    <div class="projects-grid">
+      {galleries.map(({ project, photos, fullSizePhotos }) => {
+        const headingId = `proyecto-${project.id}`;
+        const dialogId = `visor-${project.id}`;
+        const dialogTitleId = `titulo-${dialogId}`;
+        const photoLabel = photos.length === 1 ? 'Ver foto' : `Ver ${photos.length} fotos`;
+
+        return <section class="project-group" aria-labelledby={headingId} data-gallery>
+          <div class="project-heading">
+            <h3 id={headingId}>{project.title}</h3>
+            {project.description && <p>{project.description}</p>}
+          </div>
+          <a class="project-preview photo-frame" href={fullSizePhotos[0].src} aria-label={`${photoLabel} de ${project.title}`} data-gallery-open>
+            <Image
+              src={project.cover.image}
+              alt={project.cover.alt}
+              widths={[400, 760, 1200]}
+              sizes="(min-width: 1256px) 1216px, calc(100vw - 2.5rem)"
+              width={1200}
+              loading="lazy"
+            />
+            <span class="image-tag">{photoLabel}</span>
+          </a>
+          <noscript>
+            <ul>
+              {photos.map((photo, index) => <li><a href={fullSizePhotos[index].src}>{photo.alt}</a></li>)}
+            </ul>
+          </noscript>
+          <dialog class="gallery-viewer" id={dialogId} aria-labelledby={dialogTitleId}>
+            <header class="gallery-viewer-header">
+              <h4 id={dialogTitleId}>{project.title}</h4>
+              <form method="dialog">
+                <button class="viewer-button viewer-close" type="submit" aria-label="Cerrar galería" autofocus>×</button>
+              </form>
+            </header>
+            <div class="gallery-viewer-stage" style={`--photo-ratio: ${project.cover.image.width / project.cover.image.height}`}>
+              {photos.map((photo, index) => <figure
+                class="viewer-photo photo-frame"
+                data-gallery-photo
+                data-photo-ratio={photo.image.width / photo.image.height}
+                hidden={index !== 0}
+              >
+                <Image
+                  src={photo.image}
+                  alt={photo.alt}
+                  widths={[480, 900, 1440]}
+                  sizes="min(100vw, 135vh)"
+                  width={1440}
+                  format="webp"
+                  loading="lazy"
+                />
+              </figure>)}
+              {photos.length > 1 && <>
+                <button class="viewer-button viewer-arrow viewer-previous" type="button" data-gallery-previous aria-label="Foto anterior"></button>
+                <button class="viewer-button viewer-arrow viewer-next" type="button" data-gallery-next aria-label="Foto siguiente"></button>
+              </>}
+            </div>
+            <p class="viewer-status" role="status">Foto 1 de {photos.length}</p>
+          </dialog>
+        </section>;
+      })}
+    </div>
+  </div>
+</section>}
+
+<script>
+  for (const gallery of document.querySelectorAll('[data-gallery]')) {
+    const opener = gallery.querySelector<HTMLAnchorElement>('[data-gallery-open]');
+    const dialog = gallery.querySelector<HTMLDialogElement>('dialog');
+    const stage = dialog?.querySelector<HTMLElement>('.gallery-viewer-stage');
+    const status = dialog?.querySelector<HTMLElement>('[role="status"]');
+    if (!opener || !dialog || !stage || !status || typeof dialog.showModal !== 'function') continue;
+
+    const photos = [...stage.querySelectorAll<HTMLElement>('[data-gallery-photo]')];
+    let current = 0;
+
+    const goTo = (index: number) => {
+      const next = (index + photos.length) % photos.length;
+      if (next === current) return;
+
+      photos[current].hidden = true;
+      photos[next].hidden = false;
+      stage.style.setProperty('--photo-ratio', photos[next].dataset.photoRatio ?? '1');
+      current = next;
+      status.textContent = `Foto ${current + 1} de ${photos.length}`;
+    };
+
+    opener.setAttribute('aria-haspopup', 'dialog');
+    opener.setAttribute('aria-controls', dialog.id);
+    opener.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      goTo(0);
+      dialog.showModal();
+    });
+    dialog.addEventListener('close', () => opener.focus({ preventScroll: true }));
+    dialog.querySelector('[data-gallery-previous]')?.addEventListener('click', () => goTo(current - 1));
+    dialog.querySelector('[data-gallery-next]')?.addEventListener('click', () => goTo(current + 1));
+
+    dialog.addEventListener('keydown', event => {
+      const targets: Record<string, number> = {
+        ArrowLeft: current - 1,
+        ArrowRight: current + 1,
+        Home: 0,
+        End: photos.length - 1
+      };
+      if (!Object.hasOwn(targets, event.key)) return;
+      event.preventDefault();
+      goTo(targets[event.key]);
+    });
+
+    let swipeStart: Touch | undefined;
+    stage.addEventListener('touchstart', event => {
+      swipeStart = event.touches.length === 1 ? event.touches[0] : undefined;
+    }, { passive: true });
+    stage.addEventListener('touchend', event => {
+      const end = event.changedTouches[0];
+      if (swipeStart?.identifier === end.identifier) {
+        const horizontal = end.clientX - swipeStart.clientX;
+        const vertical = end.clientY - swipeStart.clientY;
+        if (Math.abs(horizontal) > Math.max(45, Math.abs(vertical))) {
+          goTo(current + (horizontal < 0 ? 1 : -1));
+        }
+      }
+      swipeStart = undefined;
+    }, { passive: true });
+  }
+</script>
